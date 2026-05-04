@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel — MyKash</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg:        #080C14;
+            --surface:   #0D1320;
+            --surface2:  #111827;
+            --border:    #1E2D45;
+            --accent:    #3B82F6;
+            --accent2:   #10B981;
+            --accent3:   #F59E0B;
+            --danger:    #EF4444;
+            --purple:    #8B5CF6;
+            --text:      #F1F5F9;
+            --muted:     #64748B;
+            --muted2:    #334155;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+        }
+
+        /* ── LOGIN ── */
+        #login-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(ellipse at 30% 50%, #0f2044 0%, var(--bg) 70%);
+        }
+
+        .login-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 3rem 2.5rem;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 0 60px rgba(59,130,246,0.08);
+        }
+
+        .login-box .admin-badge {
+            display: inline-block;
+            background: rgba(59,130,246,0.12);
+            border: 1px solid rgba(59,130,246,0.3);
+            color: var(--accent);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            padding: 4px 12px;
+            border-radius: 99px;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .login-box h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-box h1 span { color: var(--accent); }
+
+        .login-box p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        .btn-google {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-google:hover { background: #2563EB; transform: translateY(-1px); }
+
+        .denied-msg {
+            margin-top: 1rem;
+            color: var(--danger);
+            font-size: 0.85rem;
+            display: none;
+        }
+
+        /* ── DASHBOARD ── */
+        #dashboard { display: none; }
+
+        /* Header */
+        .dash-header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 0 2rem;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .dash-logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .dash-logo .dot {
+            width: 8px; height: 8px;
+            background: var(--accent2);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.3); }
+        }
+
+        .dash-logo .badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            background: rgba(239,68,68,0.15);
+            color: var(--danger);
+            border: 1px solid rgba(239,68,68,0.3);
+            padding: 2px 8px;
+            border-radius: 4px;
+            letter-spacing: 1px;
+        }
+
+        .dash-header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .admin-info {
+            text-align: right;
+            font-size: 0.8rem;
+        }
+
+        .admin-info .name { font-weight: 600; color: var(--text); }
+        .admin-info .role { color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; }
+
+        .btn-logout-admin {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 0.4rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .btn-logout-admin:hover { color: var(--danger); border-color: var(--danger); }
+
+        /* Main content */
+        .dash-body {
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .dash-section-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dash-section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* Loading */
+        .loading-overlay {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem;
+            gap: 1rem;
+            color: var(--muted);
+        }
+
+        .spinner {
+            width: 32px; height: 32px;
+            border: 2px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ── STAT CARDS ── */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.4rem;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+
+        .stat-card:hover { border-color: var(--accent); }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+        }
+
+        .stat-card.blue::before   { background: var(--accent); }
+        .stat-card.green::before  { background: var(--accent2); }
+        .stat-card.yellow::before { background: var(--accent3); }
+        .stat-card.purple::before { background: var(--purple); }
+        .stat-card.red::before    { background: var(--danger); }
+
+        .stat-icon {
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.72rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 0.4rem;
+        }
+
+        .stat-value {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 0.4rem;
+        }
+
+        .stat-card.blue   .stat-value { color: var(--accent); }
+        .stat-card.green  .stat-value { color: var(--accent2); }
+        .stat-card.yellow .stat-value { color: var(--accent3); }
+        .stat-card.purple .stat-value { color: var(--purple); }
+        .stat-card.red    .stat-value { color: var(--danger); }
+
+        .stat-sub {
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        /* ── CHARTS ROW ── */
+        .charts-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 1100px) { .charts-row { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 700px)  { .charts-row { grid-template-columns: 1fr; } }
+
+        .chart-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.4rem;
+        }
+
+        .chart-card h3 {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .chart-wrap {
+            position: relative;
+            height: 200px;
+        }
+
+        /* ── TABLES ROW ── */
+        .tables-row {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 900px) { .tables-row { grid-template-columns: 1fr; } }
+
+        .table-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .table-card-header {
+            padding: 1rem 1.4rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .table-card-header h3 {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .table-card-header .count-badge {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 99px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            padding: 0.6rem 1.4rem;
+            font-size: 0.7rem;
+            color: var(--muted);
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: var(--surface2);
+            border-bottom: 1px solid var(--border);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .data-table td {
+            padding: 0.75rem 1.4rem;
+            font-size: 0.82rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+            vertical-align: middle;
+        }
+
+        .data-table tr:last-child td { border-bottom: none; }
+
+        .data-table tr:hover td { background: rgba(59,130,246,0.04); }
+
+        .user-avatar-sm {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-right: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .user-cell { display: flex; align-items: center; }
+
+        .pill {
+            font-size: 0.68rem;
+            padding: 2px 8px;
+            border-radius: 99px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+        }
+
+        .pill.green  { background: rgba(16,185,129,0.12); color: var(--accent2); }
+        .pill.blue   { background: rgba(59,130,246,0.12); color: var(--accent); }
+        .pill.yellow { background: rgba(245,158,11,0.12); color: var(--accent3); }
+        .pill.red    { background: rgba(239,68,68,0.12);  color: var(--danger); }
+
+        .amount-cell { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; }
+        .amount-cell.neg { color: var(--danger); }
+        .amount-cell.pos { color: var(--accent2); }
+
+        /* ── ACTIVITY FEED ── */
+        .feed-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .feed-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.85rem 1.4rem;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.15s;
+        }
+
+        .feed-item:last-child { border-bottom: none; }
+        .feed-item:hover { background: rgba(255,255,255,0.02); }
+
+        .feed-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .feed-dot.gasto    { background: var(--danger); }
+        .feed-dot.ingreso  { background: var(--accent2); }
+        .feed-dot.fijo     { background: var(--accent3); }
+        .feed-dot.credito  { background: var(--purple); }
+
+        .feed-content { flex: 1; min-width: 0; }
+
+        .feed-title {
+            font-size: 0.82rem;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .feed-meta {
+            font-size: 0.7rem;
+            color: var(--muted);
+            font-family: 'JetBrains Mono', monospace;
+            margin-top: 2px;
+        }
+
+        .feed-amount {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        /* Empty state */
+        .empty {
+            padding: 2rem;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        /* Timestamp */
+        .timestamp {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--muted2);
+        }
+
+        /* Scrollable table wrapper */
+        .table-scroll { overflow-x: auto; max-height: 380px; overflow-y: auto; }
+
+        /* Last updated */
+        .last-updated {
+            text-align: center;
+            padding: 2rem 0 1rem;
+            font-size: 0.72rem;
+            color: var(--muted2);
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ══ LOGIN ══ -->
+<div id="login-screen">
+    <div class="login-box">
+        <div class="admin-badge">⚡ ACCESO RESTRINGIDO</div>
+        <h1>Admin <span>Panel</span></h1>
+        <p>Solo usuarios autorizados pueden acceder a este panel. Iniciá sesión con tu cuenta de administrador.</p>
+        <button class="btn-google" id="btn-admin-login">
+            <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFF" d="M44.5 20H24v8.5h11.8C34.7 33.9 30.1 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2 11.8 2 2 11.8 2 24s9.8 22 22 22c11 0 21-8 21-22 0-1.3-.2-2.7-.5-4z"/></svg>
+            Continuar con Google
+        </button>
+        <p class="denied-msg" id="denied-msg">⛔ Acceso denegado. Tu cuenta no tiene permisos de administrador.</p>
+    </div>
+</div>
+
+<!-- ══ DASHBOARD ══ -->
+<div id="dashboard">
+
+    <header class="dash-header">
+        <div class="dash-logo">
+            <span>MyKash</span>
+            <span class="badge">ADMIN</span>
+            <span class="dot"></span>
+        </div>
+        <div class="dash-header-right">
+            <div class="admin-info">
+                <div class="name" id="admin-name">—</div>
+                <div class="role">SUPERADMIN</div>
+            </div>
+            <button class="btn-logout-admin" id="btn-admin-logout">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <div class="dash-body">
+
+        <!-- Loading -->
+        <div id="loading" class="loading-overlay">
+            <div class="spinner"></div>
+            <span>Cargando datos de todos los usuarios...</span>
+        </div>
+
+        <!-- Content (hidden until loaded) -->
+        <div id="dash-content" style="display:none;">
+
+            <!-- STAT CARDS -->
+            <div class="dash-section-title">Métricas generales</div>
+            <div class="stats-grid">
+                <div class="stat-card blue">
+                    <span class="stat-icon">👥</span>
+                    <div class="stat-label">Usuarios registrados</div>
+                    <div class="stat-value" id="stat-users">—</div>
+                    <div class="stat-sub" id="stat-users-sub">cargando...</div>
+                </div>
+                <div class="stat-card green">
+                    <span class="stat-icon">💰</span>
+                    <div class="stat-label">Ingresos declarados totales</div>
+                    <div class="stat-value" id="stat-ingresos">—</div>
+                    <div class="stat-sub">suma de todos los sueldos</div>
+                </div>
+                <div class="stat-card red">
+                    <span class="stat-icon">💸</span>
+                    <div class="stat-label">Gastos registrados totales</div>
+                    <div class="stat-value" id="stat-gastos">—</div>
+                    <div class="stat-sub" id="stat-gastos-sub">cargando...</div>
+                </div>
+                <div class="stat-card yellow">
+                    <span class="stat-icon">📌</span>
+                    <div class="stat-label">Gastos fijos totales</div>
+                    <div class="stat-value" id="stat-fijos">—</div>
+                    <div class="stat-sub">entre todos los usuarios</div>
+                </div>
+                <div class="stat-card purple">
+                    <span class="stat-icon">💳</span>
+                    <div class="stat-label">Créditos activos</div>
+                    <div class="stat-value" id="stat-creditos">—</div>
+                    <div class="stat-sub" id="stat-creditos-sub">cargando...</div>
+                </div>
+                <div class="stat-card green">
+                    <span class="stat-icon">🏆</span>
+                    <div class="stat-label">Usuario más activo</div>
+                    <div class="stat-value" style="font-size:1rem; padding-top:0.3rem;" id="stat-top-user">—</div>
+                    <div class="stat-sub" id="stat-top-user-sub">mayor cantidad de movimientos</div>
+                </div>
+            </div>
+
+            <!-- CHARTS -->
+            <div class="dash-section-title">Análisis visual</div>
+            <div class="charts-row">
+                <div class="chart-card">
+                    <h3>Distribución de gastos global</h3>
+                    <div class="chart-wrap">
+                        <canvas id="chart-categorias"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h3>Ingresos vs Gastos por usuario</h3>
+                    <div class="chart-wrap">
+                        <canvas id="chart-ingvsgasto"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h3>Movimientos por mes (global)</h3>
+                    <div class="chart-wrap">
+                        <canvas id="chart-meses"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TABLES -->
+            <div class="dash-section-title">Usuarios y actividad</div>
+            <div class="tables-row">
+                <div class="table-card">
+                    <div class="table-card-header">
+                        <h3>Todos los usuarios</h3>
+                        <span class="count-badge" id="users-count-badge">0</span>
+                    </div>
+                    <div style="padding: 0.75rem 1.4rem; border-bottom: 1px solid var(--border); background: var(--surface2);">
+                        <input type="text" id="users-search"
+                               placeholder="🔍 Buscar por nombre o email..."
+                               style="width:100%; background:var(--bg); border:1px solid var(--border); border-radius:6px; padding:0.5rem 0.75rem; color:var(--text); font-size:0.82rem; font-family:'DM Sans',sans-serif; outline:none;">
+                    </div>
+                    <div class="table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Usuario</th>
+                                    <th>Sueldo</th>
+                                    <th>Gastos Fijos</th>
+                                    <th>Movimientos</th>
+                                    <th>Créditos</th>
+                                    <th>Saldo</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table-body">
+                                <tr><td colspan="6" class="empty">Cargando...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <div class="table-card-header">
+                        <h3>Top gastos del mes</h3>
+                        <span class="count-badge" id="top-gastos-badge">0</span>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Usuario</th>
+                                    <th>Categoría</th>
+                                    <th>Monto</th>
+                                </tr>
+                            </thead>
+                            <tbody id="top-gastos-body">
+                                <tr><td colspan="3" class="empty">Cargando...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FEED -->
+            <div class="dash-section-title">Últimos movimientos (todos los usuarios)</div>
+            <div class="feed-card" id="activity-feed">
+                <div class="empty">Cargando actividad...</div>
+            </div>
+
+            <div class="last-updated" id="last-updated">—</div>
+
+        </div>
+    </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+const ADMIN_EMAIL = "themoment.dev@gmail.com";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDfv2QtxqWiyRpKiZ4HQTfW8mBIdY3rWPY",
+    authDomain: "mykash-8d9fb.firebaseapp.com",
+    projectId: "mykash-8d9fb",
+    storageBucket: "mykash-8d9fb.firebasestorage.app",
+    messagingSenderId: "221692537776",
+    appId: "1:221692537776:web:96f3d3c60bfbf29cd24475",
+    measurementId: "G-6MQQTT6ZEG"
+};
+
+const app   = initializeApp(firebaseConfig);
+const auth  = getAuth(app);
+const db    = getFirestore(app);
+const provider = new GoogleAuthProvider();
+
+const loginScreen = document.getElementById('login-screen');
+const dashboard   = document.getElementById('dashboard');
+const deniedMsg   = document.getElementById('denied-msg');
+
+// ── AUTH ──
+document.getElementById('btn-admin-login').addEventListener('click', async () => {
+    try {
+        await signInWithPopup(auth, provider);
+    } catch(e) { console.error(e); }
+});
+
+document.getElementById('btn-admin-logout').addEventListener('click', () => signOut(auth));
+
+onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+        loginScreen.style.display = 'flex';
+        dashboard.style.display   = 'none';
+        return;
+    }
+
+    if (user.email !== ADMIN_EMAIL) {
+        deniedMsg.style.display = 'block';
+        await signOut(auth);
+        return;
+    }
+
+    loginScreen.style.display = 'none';
+    dashboard.style.display   = 'block';
+    document.getElementById('admin-name').textContent = user.displayName || user.email;
+
+    await cargarDatos();
+});
+
+// ── CARGAR TODOS LOS USUARIOS ──
+async function cargarDatos() {
+    try {
+        const snap = await getDocs(collection(db, "usuarios"));
+        const usuarios = [];
+
+        snap.forEach(docSnap => {
+            const d = docSnap.data();
+            usuarios.push({ uid: docSnap.id, ...d });
+        });
+
+        renderDashboard(usuarios);
+    } catch(e) {
+        console.error("Error cargando datos:", e);
+        document.getElementById('loading').innerHTML =
+            `<div style="color:#EF4444; text-align:center;">❌ Error: ${e.message}<br><small>Verificá las reglas de Firestore</small></div>`;
+    }
+}
+
+function fmt(n) {
+    return `$${Number(n || 0).toLocaleString('es-AR')}`;
+}
+
+function inicialNombre(nombre) {
+    if (!nombre) return '?';
+    return nombre.split(' ').map(p => p[0]).join('').substring(0, 2).toUpperCase();
+}
+
+// ── RENDER TABLA USUARIOS (separada para reuso con filtro) ──
+function renderTablaUsuarios(usuarios) {
+    const tbody = document.getElementById('users-table-body');
+    if (usuarios.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty">Sin usuarios encontrados</td></tr>';
+        return;
+    }
+    tbody.innerHTML = usuarios.map(u => {
+        const nombre  = u.nombre || u.email?.split('@')[0] || 'Sin nombre';
+        const email   = u.email || `${u.uid.substring(0, 8)}@desconocido`;
+        const sueldo  = (u.ingresoMensual || 0) + (u.ingresosExtras || []).reduce((s,i) => s+(i.monto||0), 0);
+        const fijos   = (u.historialFijos || []).reduce((s,f) => s+(f.monto||0), 0);
+        const vars    = (u.historial || []).reduce((s,g) => s+(g.monto||0), 0);
+        const creds   = (u.creditos || []).reduce((s,c) => s+(c.montoCuota||0), 0);
+        const movs    = (u.historial || []).length;
+        const saldo   = sueldo - fijos - vars - creds;
+        const saldoColor = saldo >= 0 ? 'pos' : 'neg';
+        const initial = inicialNombre(nombre);
+        const colors  = ['#3B82F6','#10B981','#F59E0B','#8B5CF6','#EF4444','#06B6D4'];
+        const color   = colors[Math.abs(u.uid.charCodeAt(0)) % colors.length];
+        const sinPerfil = !u.nombre && !u.email;
+
+        return `<tr>
+            <td>
+                <div class="user-cell">
+                    ${u.fotoURL
+                        ? `<img src="${u.fotoURL}" class="user-avatar-sm" style="object-fit:cover;" referrerpolicy="no-referrer">`
+                        : `<div class="user-avatar-sm" style="background:${color}">${initial}</div>`}
+                    <div>
+                        <div style="font-weight:600;font-size:0.85rem;color:#F1F5F9;">${nombre}${sinPerfil ? ' <span style="color:#F59E0B;font-size:0.65rem;">(perfil pendiente)</span>' : ''}</div>
+                        <div style="font-size:0.68rem;color:#64748B;">${email}</div>
+                    </div>
+                </div>
+            </td>
+            <td class="amount-cell pos">${fmt(sueldo)}</td>
+            <td class="amount-cell neg">${fmt(fijos)}</td>
+            <td><span class="pill blue">${movs} movs</span></td>
+            <td><span class="pill purple">${(u.creditos||[]).length}</span></td>
+            <td class="amount-cell ${saldoColor}">${fmt(saldo)}</td>
+        </tr>`;
+    }).join('');
+}
+
+// ── RENDER PRINCIPAL ──
+let usuariosGlobales = []; // Guardamos para filtrar luego
+
+function renderDashboard(usuarios) {
+    usuariosGlobales = usuarios;
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('dash-content').style.display = 'block';
+
+    // ── MÉTRICAS GLOBALES ──
+    let totalIngresos = 0, totalGastosVar = 0, totalGastosFijos = 0;
+    let totalCreditos = 0, totalMovimientos = 0;
+    let topUser = null, topCount = 0;
+    const categoriasGlobal = {};
+    const ingVsGastoLabels = [], ingVsGastoIngresos = [], ingVsGastoGastos = [];
+    const mesesGlobal = {};
+    const allMovimientos = [];
+
+    usuarios.forEach(u => {
+        const nombre = u.nombre || u.email || u.uid.substring(0, 8);
+        const sueldo = u.ingresoMensual || 0;
+        const extras = (u.ingresosExtras || []).reduce((s, i) => s + (i.monto || 0), 0);
+        const fijos  = (u.historialFijos || []).reduce((s, f) => s + (f.monto || 0), 0);
+        const vars   = (u.historial      || []).reduce((s, g) => s + (g.monto || 0), 0);
+        const creds  = (u.creditos       || []).reduce((s, c) => s + (c.montoCuota || 0), 0);
+        const movs   = (u.historial      || []).length;
+
+        totalIngresos  += sueldo + extras;
+        totalGastosVar += vars;
+        totalGastosFijos += fijos;
+        totalCreditos  += (u.creditos || []).length;
+        totalMovimientos += movs;
+
+        // Top user
+        if (movs > topCount) { topCount = movs; topUser = nombre; }
+
+        // Categorías globales
+        (u.historial || []).forEach(g => {
+            const cat = g.categoria || 'Otros';
+            categoriasGlobal[cat] = (categoriasGlobal[cat] || 0) + (g.monto || 0);
+        });
+
+        // Ing vs Gasto por usuario (nombre corto)
+        const nombreCorto = nombre.split(' ')[0].substring(0, 10);
+        ingVsGastoLabels.push(nombreCorto);
+        ingVsGastoIngresos.push(sueldo + extras);
+        ingVsGastoGastos.push(fijos + vars + creds);
+
+        // Movimientos por mes
+        (u.historial || []).forEach(g => {
+            if (g.fecha) {
+                const mes = g.fecha.substring(0, 7);
+                mesesGlobal[mes] = (mesesGlobal[mes] || 0) + 1;
+            }
+        });
+
+        // Feed global
+        (u.historial || []).slice(0, 5).forEach(g => {
+            allMovimientos.push({
+                tipo: 'gasto',
+                user: nombre,
+                categoria: g.categoria,
+                descripcion: g.descripcion || '',
+                monto: g.monto,
+                fecha: g.fecha
+            });
+        });
+    });
+
+    // Stat cards
+    document.getElementById('stat-users').textContent = usuarios.length;
+    document.getElementById('stat-users-sub').textContent = `${usuarios.length} cuenta${usuarios.length !== 1 ? 's' : ''} activa${usuarios.length !== 1 ? 's' : ''}`;
+    document.getElementById('stat-ingresos').textContent = fmt(totalIngresos);
+    document.getElementById('stat-gastos').textContent = fmt(totalGastosVar);
+    document.getElementById('stat-gastos-sub').textContent = `${totalMovimientos} movimientos registrados`;
+    document.getElementById('stat-fijos').textContent = fmt(totalGastosFijos);
+    document.getElementById('stat-creditos').textContent = totalCreditos;
+    document.getElementById('stat-creditos-sub').textContent = `${totalCreditos} crédito${totalCreditos !== 1 ? 's' : ''} activo${totalCreditos !== 1 ? 's' : ''}`;
+    document.getElementById('stat-top-user').textContent = topUser || '—';
+    document.getElementById('stat-top-user-sub').textContent = `${topCount} movimientos este mes`;
+
+    // ── GRÁFICOS ──
+    const chartDefaults = {
+        plugins: { legend: { labels: { color: '#64748B', font: { size: 11 } } } },
+        scales: {
+            x: { ticks: { color: '#64748B', font: { size: 10 } }, grid: { color: '#1E2D45' } },
+            y: { ticks: { color: '#64748B', font: { size: 10 } }, grid: { color: '#1E2D45' } }
+        }
+    };
+
+    // Donut categorías
+    const catLabels = Object.keys(categoriasGlobal);
+    const catValues = Object.values(categoriasGlobal);
+    new Chart(document.getElementById('chart-categorias'), {
+        type: 'doughnut',
+        data: {
+            labels: catLabels,
+            datasets: [{ data: catValues,
+                backgroundColor: ['#3B82F6','#10B981','#F59E0B','#EF4444','#8B5CF6','#06B6D4'],
+                borderWidth: 0, hoverOffset: 6 }]
+        },
+        options: {
+            plugins: { legend: { position: 'bottom', labels: { color: '#64748B', font: { size: 10 }, boxWidth: 10 } } },
+            cutout: '65%'
+        }
+    });
+
+    // Bar ing vs gasto
+    new Chart(document.getElementById('chart-ingvsgasto'), {
+        type: 'bar',
+        data: {
+            labels: ingVsGastoLabels,
+            datasets: [
+                { label: 'Ingresos', data: ingVsGastoIngresos, backgroundColor: 'rgba(16,185,129,0.7)', borderRadius: 4 },
+                { label: 'Gastos',   data: ingVsGastoGastos,   backgroundColor: 'rgba(239,68,68,0.7)',  borderRadius: 4 }
+            ]
+        },
+        options: { ...chartDefaults, responsive: true, maintainAspectRatio: false }
+    });
+
+    // Line movimientos por mes
+    const mesesOrdenados = Object.keys(mesesGlobal).sort();
+    new Chart(document.getElementById('chart-meses'), {
+        type: 'line',
+        data: {
+            labels: mesesOrdenados.map(m => {
+                const [y, mo] = m.split('-');
+                return new Date(y, mo-1).toLocaleString('es-AR', { month: 'short', year: '2-digit' });
+            }),
+            datasets: [{
+                label: 'Movimientos',
+                data: mesesOrdenados.map(m => mesesGlobal[m]),
+                borderColor: '#3B82F6',
+                backgroundColor: 'rgba(59,130,246,0.1)',
+                tension: 0.4,
+                fill: true,
+                pointBackgroundColor: '#3B82F6',
+                pointRadius: 4
+            }]
+        },
+        options: { ...chartDefaults, responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } } }
+    });
+
+    // ── TABLA USUARIOS ──
+    document.getElementById('users-count-badge').textContent = usuarios.length;
+    renderTablaUsuarios(usuarios);
+
+    // Configurar buscador
+    const searchInput = document.getElementById('users-search');
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+            const q = e.target.value.toLowerCase().trim();
+            const filtrados = usuariosGlobales.filter(u => {
+                const nombre = (u.nombre || '').toLowerCase();
+                const email  = (u.email  || '').toLowerCase();
+                return !q || nombre.includes(q) || email.includes(q);
+            });
+            document.getElementById('users-count-badge').textContent = filtrados.length;
+            renderTablaUsuarios(filtrados);
+        });
+    }
+
+    // ── TOP GASTOS ──
+    const todosGastos = [];
+    usuarios.forEach(u => {
+        const nombre = u.nombre || u.email || u.uid.substring(0, 8);
+        (u.historial || []).forEach(g => {
+            todosGastos.push({ nombre, ...g });
+        });
+    });
+    todosGastos.sort((a, b) => (b.monto || 0) - (a.monto || 0));
+    const top20 = todosGastos.slice(0, 20);
+    document.getElementById('top-gastos-badge').textContent = top20.length;
+
+    document.getElementById('top-gastos-body').innerHTML = top20.length === 0
+        ? '<tr><td colspan="3" class="empty">Sin gastos registrados</td></tr>'
+        : top20.map(g => `<tr>
+            <td style="font-size:0.75rem; color:#cbd5e1;">${g.nombre}</td>
+            <td><span class="pill yellow">${g.categoria || '—'}</span></td>
+            <td class="amount-cell neg">${fmt(g.monto)}</td>
+        </tr>`).join('');
+
+    // ── FEED DE ACTIVIDAD ──
+    allMovimientos.sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
+    const feed = document.getElementById('activity-feed');
+
+    if (allMovimientos.length === 0) {
+        feed.innerHTML = '<div class="empty">Sin movimientos registrados</div>';
+    } else {
+        feed.innerHTML = allMovimientos.slice(0, 30).map(m => `
+            <div class="feed-item">
+                <div class="feed-dot gasto"></div>
+                <div class="feed-content">
+                    <div class="feed-title">${m.categoria}${m.descripcion ? ` — ${m.descripcion}` : ''}</div>
+                    <div class="feed-meta">${m.user} · ${m.fecha || '—'}</div>
+                </div>
+                <div class="feed-amount" style="color:#EF4444;">-${fmt(m.monto)}</div>
+            </div>
+        `).join('');
+    }
+
+    // Timestamp
+    document.getElementById('last-updated').textContent =
+        `Última actualización: ${new Date().toLocaleString('es-AR')} · ${usuarios.length} usuarios cargados`;
+}
+</script>
+</body>
+</html>

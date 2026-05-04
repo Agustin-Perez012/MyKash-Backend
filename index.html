@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>MyKash — Control Financiero</title>
+    <link rel="stylesheet" href="style.css?v=33">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4F46E5">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <!-- iOS PWA meta tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="MyKash">
+    <meta name="format-detection" content="telephone=no">
+</head>
+<body>
+
+    <!-- ══════════════════════════════════════════
+         1. LANDING / LOGIN
+    ══════════════════════════════════════════ -->
+    <div id="login-screen" class="landing-page">
+        <header class="landing-header">
+            <div class="landing-logo">My<span>Kash</span></div>
+            <button id="btn-login-top" class="btn-outline">Ingresar</button>
+        </header>
+        <section class="hero-section">
+            <span class="badge-beta">Piloto v1.0</span>
+            <h1>Tomá el control absoluto de tus finanzas.</h1>
+            <p>Registrá tus gastos diarios, organizá tus cuentas fijas y definí metas de ahorro mensuales. Todo centralizado en una sola app inteligente y sin complicaciones.</p>
+            <button id="btn-login" class="btn btn-primary google-btn">
+                <span class="google-icon">G</span> Continuar con Google
+            </button>
+        </section>
+        <section class="features-section">
+            <div class="feature-card">
+                <h3>📊 Control Total</h3>
+                <p>Separá tus gastos fijos de los variables y descubrí exactamente en qué se va tu plata cada mes.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🎯 Modo Ahorro</h3>
+                <p>Definí una meta mensual y nuestro semáforo te avisará en tiempo real si estás cuidando tus ahorros.</p>
+            </div>
+            <div class="feature-card">
+                <h3>📅 Historial Inteligente</h3>
+                <p>Cada 1° de mes, la app hace un cierre automático y guarda tus números para que analices tu evolución.</p>
+            </div>
+        </section>
+        <footer class="landing-footer">
+            <p>Un producto desarrollado por <strong>The Moment S.A.</strong></p>
+        </footer>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         2. SELECTOR DE MÓDULO
+    ══════════════════════════════════════════ -->
+    <div id="module-selector" class="module-selector hidden">
+        <div class="module-selector-header">
+            <div class="landing-logo">My<span>Kash</span></div>
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+                <span id="module-user-name" style="font-size:0.9rem; color:#64748b;"></span>
+                <div class="avatar" id="module-avatar">U</div>
+                <button id="btn-logout-module" style="background:none; border:none; color:#94a3b8; font-size:0.85rem; cursor:pointer; text-decoration:underline;">Salir</button>
+            </div>
+        </div>
+        <div class="module-selector-body">
+            <h1 class="module-selector-title">¿Qué querés controlar hoy?</h1>
+            <p class="module-selector-sub">Seleccioná un módulo para continuar</p>
+            <div class="module-cards">
+                <button class="module-card module-card--personal" id="btn-module-personal">
+                    <div class="module-card-icon">👤</div>
+                    <div class="module-card-content">
+                        <h3>Personal</h3>
+                        <p>Gastos diarios, fijos, créditos y metas de ahorro personales.</p>
+                    </div>
+                    <span class="module-badge module-badge--active">Activo</span>
+                </button>
+                <button class="module-card module-card--family" id="btn-module-family">
+                    <div class="module-card-icon">👨‍👩‍👧</div>
+                    <div class="module-card-content">
+                        <h3>Control Familiar</h3>
+                        <p>Compartí el control financiero con tu familia. Invitá miembros con un link.</p>
+                    </div>
+                    <span class="module-badge module-badge--soon">Próximamente</span>
+                </button>
+                <button class="module-card module-card--business" id="btn-module-business">
+                    <div class="module-card-icon">🏢</div>
+                    <div class="module-card-content">
+                        <h3>Mi Negocio</h3>
+                        <p>Ventas, stock, empleados y egresos operativos en un solo lugar.</p>
+                    </div>
+                    <span class="module-badge module-badge--soon">Próximamente</span>
+                </button>
+            </div>
+        </div>
+        <footer class="landing-footer" style="margin-top:auto;">
+            <p>Un producto desarrollado por <strong>The Moment S.A.</strong></p>
+        </footer>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         3. PANTALLAS PRÓXIMAMENTE
+    ══════════════════════════════════════════ -->
+    <div id="screen-family" class="coming-soon-screen hidden">
+        <div class="coming-soon-card">
+            <div class="coming-soon-icon">👨‍👩‍👧</div>
+            <h2>Control Familiar</h2>
+            <p class="coming-soon-desc">Próximamente podrás crear un grupo familiar, invitar a tus familiares con un link y llevar las finanzas del hogar juntos en tiempo real.</p>
+            <ul class="coming-soon-features">
+                <li>✅ Login con Google para cada miembro</li>
+                <li>✅ Invitación por link personalizado</li>
+                <li>✅ Gastos compartidos en tiempo real</li>
+                <li>✅ Cada uno ve quién registró cada gasto</li>
+                <li>✅ Resumen del hogar consolidado</li>
+            </ul>
+            <button class="btn btn-primary" id="btn-back-family" style="margin-top:1.5rem;">← Volver al menú</button>
+        </div>
+    </div>
+
+    <div id="screen-business" class="coming-soon-screen hidden">
+        <div class="coming-soon-card">
+            <div class="coming-soon-icon">🏢</div>
+            <h2>Control de Negocio</h2>
+            <p class="coming-soon-desc">En desarrollo. Vas a poder gestionar todas las finanzas de tu negocio con categorías específicas para emprendedores y PyMEs.</p>
+            <ul class="coming-soon-features">
+                <li>✅ Ingresos por ventas y servicios</li>
+                <li>✅ Control de stock e inventario</li>
+                <li>✅ Gestión de empleados y sueldos</li>
+                <li>✅ Egresos operativos por categoría</li>
+                <li>✅ Reportes de rentabilidad mensual</li>
+            </ul>
+            <button class="btn btn-primary" id="btn-back-business" style="margin-top:1.5rem;">← Volver al menú</button>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         4. APP PERSONAL
+    ══════════════════════════════════════════ -->
+    <div id="app-container" class="hidden">
+
+        <header class="header">
+            <div class="logo">MyKash</div>
+            <div class="user-profile">
+                <span class="mes-badge" id="mes-badge">—</span>
+                <div class="avatar" id="user-avatar">U</div>
+                <button id="btn-menu" class="hamburger-btn" aria-label="Menú">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- SIDEBAR -->
+        <div id="sidebar-overlay" class="sidebar-overlay hidden"></div>
+        <aside id="sidebar" class="sidebar hidden">
+            <div class="sidebar-header">
+                <span class="sidebar-title">Menú</span>
+                <button id="btn-close-sidebar" class="sidebar-close">✕</button>
+            </div>
+            <nav class="sidebar-nav">
+                <!-- Info del usuario logueado -->
+                <div class="sidebar-user-info">
+                    <div class="sidebar-user-avatar" id="sidebar-user-avatar">U</div>
+                    <div class="sidebar-user-text">
+                        <div class="sidebar-user-name" id="sidebar-user-name">Usuario</div>
+                        <div class="sidebar-user-email" id="sidebar-user-email">—</div>
+                    </div>
+                </div>
+                <button class="sidebar-item" id="sidebar-savings">
+                    <span class="sidebar-icon">🎯</span>
+                    <div>
+                        <div class="sidebar-item-title">Meta de Ahorro</div>
+                        <div class="sidebar-item-sub">Definí tu objetivo del mes</div>
+                    </div>
+                </button>
+                <button class="sidebar-item" id="sidebar-history">
+                    <span class="sidebar-icon">📅</span>
+                    <div>
+                        <div class="sidebar-item-title">Meses Anteriores</div>
+                        <div class="sidebar-item-sub">Revisá tu historial</div>
+                    </div>
+                </button>
+                <button class="sidebar-item" id="sidebar-credits">
+                    <span class="sidebar-icon">💳</span>
+                    <div>
+                        <div class="sidebar-item-title">Créditos y Financiaciones</div>
+                        <div class="sidebar-item-sub">Seguí tus cuotas</div>
+                    </div>
+                </button>
+                <button class="sidebar-item sidebar-item--ai" id="sidebar-ai-advisor">
+                    <span class="sidebar-icon">🤖</span>
+                    <div>
+                        <div class="sidebar-item-title">Asesor IA <span class="ai-badge-new">NUEVO</span></div>
+                        <div class="sidebar-item-sub">Consejos financieros personalizados</div>
+                    </div>
+                </button>
+                <button class="sidebar-item" id="sidebar-emergency">
+                    <span class="sidebar-icon">🛡️</span>
+                    <div>
+                        <div class="sidebar-item-title">Fondo de Emergencia</div>
+                        <div class="sidebar-item-sub">Calculá cuánto necesitás ahorrar</div>
+                    </div>
+                </button>
+                <button class="sidebar-item" id="sidebar-back-menu" style="border-top:1px solid #f1f5f9; margin-top:0.5rem; padding-top:1rem;">
+                    <span class="sidebar-icon">🏠</span>
+                    <div>
+                        <div class="sidebar-item-title">Cambiar módulo</div>
+                        <div class="sidebar-item-sub">Volver al menú principal</div>
+                    </div>
+                </button>
+                <button class="sidebar-item" id="sidebar-export-pdf" style="border-top:1px solid #f1f5f9; margin-top:0.5rem; padding-top:1rem;">
+                    <span class="sidebar-icon">📄</span>
+                    <div>
+                        <div class="sidebar-item-title">Exportar resumen PDF</div>
+                        <div class="sidebar-item-sub">Descargá el resumen del mes</div>
+                    </div>
+                </button>
+
+                <button class="sidebar-item" id="sidebar-update-app">
+                    <span class="sidebar-icon">🔄</span>
+                    <div>
+                        <div class="sidebar-item-title">Actualizar app</div>
+                        <div class="sidebar-item-sub">Buscar la última versión</div>
+                    </div>
+                </button>
+
+                <!-- SELECTOR DE TEMAS -->
+                <div class="theme-selector-wrapper">
+                    <div class="theme-selector-label">🎨 Tema de color</div>
+                    <div class="theme-swatches">
+                        <button class="theme-swatch" data-theme="cosmos" title="Cosmos">
+                            <span style="background:#0B0F1E"></span>
+                            <span style="background:#818CF8"></span>
+                            <span style="background:#34D399"></span>
+                            <div class="swatch-name">🌌 Cosmos</div>
+                        </button>
+                        <button class="theme-swatch" data-theme="arctic" title="Arctic">
+                            <span style="background:#EFF6FF"></span>
+                            <span style="background:#0284C7"></span>
+                            <span style="background:#0EA5E9"></span>
+                            <div class="swatch-name">🧊 Arctic</div>
+                        </button>
+                        <button class="theme-swatch" data-theme="forest" title="Forest">
+                            <span style="background:#F0FDF4"></span>
+                            <span style="background:#15803D"></span>
+                            <span style="background:#065F46"></span>
+                            <div class="swatch-name">🌿 Forest</div>
+                        </button>
+                        <button class="theme-swatch" data-theme="sunset" title="Sunset">
+                            <span style="background:#FFF7ED"></span>
+                            <span style="background:#EA580C"></span>
+                            <span style="background:#FBBF24"></span>
+                            <div class="swatch-name">🌅 Sunset</div>
+                        </button>
+                        <button class="theme-swatch" data-theme="rose" title="Rose">
+                            <span style="background:#FFF1F5"></span>
+                            <span style="background:#BE185D"></span>
+                            <span style="background:#FBCFE8"></span>
+                            <div class="swatch-name">🌸 Rose</div>
+                        </button>
+                        <button class="theme-swatch" data-theme="midnight" title="Midnight">
+                            <span style="background:#020617"></span>
+                            <span style="background:#06B6D4"></span>
+                            <span style="background:#67E8F9"></span>
+                            <div class="swatch-name">🌃 Midnight</div>
+                        </button>
+                        <button class="theme-swatch" data-theme="peach" title="Peach">
+                            <span style="background:#FFF7F0"></span>
+                            <span style="background:#FB923C"></span>
+                            <span style="background:#FDBA74"></span>
+                            <div class="swatch-name">🍑 Peach</div>
+                        </button>
+                        <button class="theme-swatch" data-theme="grape" title="Grape">
+                            <span style="background:#FAF5FF"></span>
+                            <span style="background:#7E22CE"></span>
+                            <span style="background:#C4B5FD"></span>
+                            <div class="swatch-name">💜 Grape</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Botón de cerrar sesión al final -->
+                <button class="sidebar-item sidebar-logout" id="btn-logout">
+                    <span class="sidebar-icon">↪</span>
+                    <div>
+                        <div class="sidebar-item-title">Cerrar sesión</div>
+                        <div class="sidebar-item-sub">Salir de tu cuenta</div>
+                    </div>
+                </button>
+            </nav>
+        </aside>
+
+        <main class="container">
+
+            <section class="summary-section">
+                <div class="card balance-card">
+                    <h3>Saldo Disponible</h3>
+                    <p class="amount">$ 0</p>
+                    <div id="extra-income-summary" class="extra-income-summary hidden">
+                        <span>💼 Ingresos adicionales: </span><strong id="extra-income-total">$ 0</strong>
+                    </div>
+                </div>
+                <div class="expenses-wrapper">
+                    <div class="card expense-card fixed">
+                        <h4>Gastos Fijos</h4>
+                        <p>$ 0</p>
+                    </div>
+                    <div class="card expense-card variable">
+                        <h4>Gastos Variables</h4>
+                        <p>$ 0</p>
+                    </div>
+                    <div id="savings-panel" style="background: white; padding: 1.5rem; border-radius: 12px; margin-top: 1rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); text-align: center;">
+                        <h3 style="color: #64748b; font-size: 0.9rem; margin-bottom: 0.5rem; text-transform: uppercase; font-weight: 600;">Progreso de Ahorro</h3>
+                        <div style="font-size: 1.8rem; font-weight: bold; color: var(--text-main);" id="savings-status">$ 0 / $ 0</div>
+                        <p id="savings-message" style="font-size: 0.85rem; margin-top: 0.5rem; color: #6b7280;">Definí tu meta para este mes.</p>
+                        <div style="width: 100%; background-color: #e5e7eb; border-radius: 999px; height: 10px; margin-top: 1rem; overflow: hidden;">
+                            <div id="savings-bar" style="width: 0%; height: 100%; background-color: #10b981; transition: width 0.5s ease, background-color 0.5s ease;"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div id="income-warning" class="income-warning hidden">
+                ⚠️ No configuraste tu sueldo todavía. <strong>Tocá acá para hacerlo.</strong>
+            </div>
+
+            <!-- TARJETAS DE ACCIÓN -->
+            <section class="action-cards-grid">
+                <button class="action-card action-card--expense" id="btn-add-expense">
+                    <span class="action-card-icon">💸</span>
+                    <span class="action-card-label">Gasto Diario</span>
+                </button>
+                <button class="action-card action-card--fixed" id="btn-add-fixed">
+                    <span class="action-card-icon">📌</span>
+                    <span class="action-card-label">Gasto Fijo</span>
+                </button>
+                <button class="action-card action-card--credit" id="btn-add-credit">
+                    <span class="action-card-icon">💳</span>
+                    <span class="action-card-label">Nuevo Crédito</span>
+                </button>
+                <button class="action-card action-card--income" id="btn-set-income">
+                    <span class="action-card-icon">💰</span>
+                    <span class="action-card-label">Modificar Sueldo</span>
+                </button>
+                <button class="action-card action-card--extra-income" id="btn-add-extra-income" style="grid-column: span 2;">
+                    <span class="action-card-icon">➕</span>
+                    <span class="action-card-label">Ingreso Adicional</span>
+                </button>
+            </section>
+
+            <!-- GRÁFICO -->
+            <section class="chart-section" style="background-color: var(--card-bg); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <h3 style="text-align: center; margin-bottom: 1rem; color: var(--primary-color);">Distribución de Gastos</h3>
+                <div style="position: relative; height: 250px; width: 100%; display: flex; justify-content: center;">
+                    <canvas id="expenses-chart"></canvas>
+                </div>
+            </section>
+
+            <!-- LISTAS -->
+            <section class="history-section" style="margin-bottom: 2rem;">
+                <h3>Detalle de Gastos Fijos</h3>
+                <ul class="transaction-list" id="list-fijos"></ul>
+            </section>
+
+            <section class="history-section" style="margin-bottom: 2rem;">
+                <h3>Movimientos Diarios</h3>
+                <ul class="transaction-list" id="list-variables"></ul>
+            </section>
+
+            <!-- PANEL CRÉDITOS -->
+            <section class="credits-panel hidden" id="credits-panel">
+                <div class="credits-header">
+                    <h3>💳 Créditos y Financiaciones</h3>
+                    <button class="credits-close-btn" id="btn-close-credits">✕</button>
+                </div>
+                <div style="display:flex; gap:1.5rem; margin-bottom:1rem; flex-wrap:wrap;">
+                    <div>
+                        <span class="credits-label">Cuota total este mes</span>
+                        <span class="credits-total-amount" id="credits-total">$ 0</span>
+                    </div>
+                    <div>
+                        <span class="credits-label">Deuda total pendiente</span>
+                        <span class="credits-deuda-amount" id="credits-deuda">$ 0</span>
+                    </div>
+                </div>
+                <ul class="transaction-list" id="list-credits"></ul>
+            </section>
+
+        </main>
+
+        <footer class="footer-the-moment">
+            <div class="footer-content">
+                <span class="footer-item">© 2026 MYKASH. TODOS LOS DERECHOS RESERVADOS.</span>
+                <span class="footer-divider">|</span>
+                <span class="footer-item highlighted">DESARROLLADO POR THE MOMENT S.A.</span>
+                <span class="footer-divider">|</span>
+                <span class="footer-item">SOFTWARE & WEB DEVELOPMENT</span>
+                <span class="footer-divider">|</span>
+                <span class="footer-item">TEL: +54 3417 19-2542</span>
+                <span class="footer-divider">|</span>
+                <span class="footer-item lowercase">Mail: themoment.dev@gmail.com</span>
+                <span class="footer-divider">|</span>
+                <span class="footer-item italic">Piloto v1.0</span>
+            </div>
+        </footer>
+
+        <!-- ══ MODALES ══ -->
+        <div id="modal-history" class="modal hidden">
+            <div class="modal-content" style="max-width: 500px;">
+                <h2>Historial de Meses</h2>
+                <div id="history-container" style="max-height: 400px; overflow-y: auto; margin-bottom: 1rem;"></div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-primary" id="btn-close-history" style="width: 100%;">Cerrar Historial</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal-savings" class="modal hidden">
+            <div class="modal-content">
+                <h2>Definir Meta de Ahorro</h2>
+                <form id="form-savings">
+                    <div class="form-group">
+                        <label for="savings-amount">¿Cuánto querés ahorrar este mes? ($)</label>
+                        <input type="number" id="savings-amount" required placeholder="Ej: 100000">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="btn-cancel-savings">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Guardar Meta</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="modal-expense" class="modal hidden">
+            <div class="modal-content">
+                <h2>Nuevo Gasto Diario</h2>
+                <form id="form-expense">
+                    <div class="form-group">
+                        <label for="category">1. Categoría</label>
+                        <select id="category" required>
+                            <option value="comida">Comida y Supermercado</option>
+                            <option value="transporte">Transporte y Combustible</option>
+                            <option value="servicios">Servicios (No fijos)</option>
+                            <option value="salidas">Salidas y Ocio</option>
+                            <option value="otros">Otros</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="expense-desc">2. Descripción</label>
+                        <input type="text" id="expense-desc" placeholder="Ej: Almuerzo con Martín, carga de SUBE...">
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">3. Monto ($)</label>
+                        <div class="calc-wrapper">
+                            <input type="text" id="amount" class="calc-input" inputmode="none" readonly required placeholder="Toca para calcular">
+                            <div class="calc-widget hidden" id="widget-amount">
+                                <button type="button" class="calc-btn">7</button><button type="button" class="calc-btn">8</button><button type="button" class="calc-btn">9</button><button type="button" class="calc-btn operator" data-op="/">÷</button>
+                                <button type="button" class="calc-btn">4</button><button type="button" class="calc-btn">5</button><button type="button" class="calc-btn">6</button><button type="button" class="calc-btn operator" data-op="*">×</button>
+                                <button type="button" class="calc-btn">1</button><button type="button" class="calc-btn">2</button><button type="button" class="calc-btn">3</button><button type="button" class="calc-btn operator" data-op="-">-</button>
+                                <button type="button" class="calc-btn clear">C</button><button type="button" class="calc-btn">0</button><button type="button" class="calc-btn equals">=</button><button type="button" class="calc-btn operator" data-op="+">+</button>
+                                <button type="button" class="calc-btn close-calc">✓ Aceptar</button><button type="button" class="calc-btn cancel-calc">✕ Cerrar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">4. Fecha</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="btn-cancel-expense">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Guardar Gasto</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="modal-fixed" class="modal hidden">
+            <div class="modal-content">
+                <h2>Nuevo Gasto Fijo</h2>
+                <form id="form-fixed">
+                    <div class="form-group">
+                        <label for="fixed-name">Descripción</label>
+                        <input type="text" id="fixed-name" required placeholder="Ej: Alquiler, Internet...">
+                    </div>
+                    <div class="form-group">
+                        <label for="fixed-amount">Monto ($)</label>
+                        <div class="calc-wrapper">
+                            <input type="text" id="fixed-amount" class="calc-input" inputmode="none" readonly required placeholder="Toca para calcular">
+                            <div class="calc-widget hidden" id="widget-fixed-amount">
+                                <button type="button" class="calc-btn">7</button><button type="button" class="calc-btn">8</button><button type="button" class="calc-btn">9</button><button type="button" class="calc-btn operator" data-op="/">÷</button>
+                                <button type="button" class="calc-btn">4</button><button type="button" class="calc-btn">5</button><button type="button" class="calc-btn">6</button><button type="button" class="calc-btn operator" data-op="*">×</button>
+                                <button type="button" class="calc-btn">1</button><button type="button" class="calc-btn">2</button><button type="button" class="calc-btn">3</button><button type="button" class="calc-btn operator" data-op="-">-</button>
+                                <button type="button" class="calc-btn clear">C</button><button type="button" class="calc-btn">0</button><button type="button" class="calc-btn equals">=</button><button type="button" class="calc-btn operator" data-op="+">+</button>
+                                <button type="button" class="calc-btn close-calc">✓ Aceptar</button><button type="button" class="calc-btn cancel-calc">✕ Cerrar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>¿Es un gasto temporal? (ej: cuotas)</label>
+                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-top: 0.2rem;">
+                            <label style="display:flex; align-items:center; gap:0.4rem; font-weight:normal; cursor:pointer;">
+                                <input type="checkbox" id="fixed-temporal" style="width:18px; height:18px; cursor:pointer;">
+                                Sí, tiene cuotas
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group hidden" id="cuotas-group">
+                        <label for="fixed-cuotas">Cantidad de cuotas restantes</label>
+                        <input type="number" id="fixed-cuotas" min="1" max="120" placeholder="Ej: 12">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="btn-cancel-fixed">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
+                <div id="lista-fijos-container" style="margin-top: 1.5rem;">
+                    <h3 style="font-size: 0.95rem; color: #6b7280; margin-bottom: 0.75rem; text-transform: uppercase; font-weight: 600;">Gastos fijos cargados</h3>
+                    <div id="lista-fijos-modal"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal-income" class="modal hidden">
+            <div class="modal-content">
+                <h2>Tu Ingreso Mensual</h2>
+                <form id="form-income">
+                    <div class="form-group">
+                        <label for="income-amount">Sueldo / Ingresos ($)</label>
+                        <div class="calc-wrapper">
+                            <input type="text" id="income-amount" class="calc-input" inputmode="none" readonly required placeholder="Toca para ingresar">
+                            <div class="calc-widget hidden" id="widget-income-amount">
+                                <button type="button" class="calc-btn">7</button><button type="button" class="calc-btn">8</button><button type="button" class="calc-btn">9</button><button type="button" class="calc-btn operator" data-op="/">÷</button>
+                                <button type="button" class="calc-btn">4</button><button type="button" class="calc-btn">5</button><button type="button" class="calc-btn">6</button><button type="button" class="calc-btn operator" data-op="*">×</button>
+                                <button type="button" class="calc-btn">1</button><button type="button" class="calc-btn">2</button><button type="button" class="calc-btn">3</button><button type="button" class="calc-btn operator" data-op="-">-</button>
+                                <button type="button" class="calc-btn clear">C</button><button type="button" class="calc-btn">0</button><button type="button" class="calc-btn equals">=</button><button type="button" class="calc-btn operator" data-op="+">+</button>
+                                <button type="button" class="calc-btn close-calc">✓ Aceptar</button><button type="button" class="calc-btn cancel-calc">✕ Cerrar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="btn-cancel-income">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="modal-credit" class="modal hidden">
+            <div class="modal-content">
+                <h2>Nuevo Crédito</h2>
+                <form id="form-credit">
+                    <div class="form-group">
+                        <label for="credit-name">Descripción</label>
+                        <input type="text" id="credit-name" required placeholder="Ej: Crédito Santander, Cuotas TV...">
+                    </div>
+                    <div class="form-group">
+                        <label for="credit-entity">Entidad (banco / tarjeta)</label>
+                        <input type="text" id="credit-entity" placeholder="Ej: Naranja X, BBVA, Mercado Pago...">
+                    </div>
+                    <div class="form-group">
+                        <label for="credit-amount">Monto por cuota ($)</label>
+                        <div class="calc-wrapper">
+                            <input type="text" id="credit-amount" class="calc-input" inputmode="none" readonly required placeholder="Toca para calcular">
+                            <div class="calc-widget hidden" id="widget-credit-amount">
+                                <button type="button" class="calc-btn">7</button><button type="button" class="calc-btn">8</button><button type="button" class="calc-btn">9</button><button type="button" class="calc-btn operator" data-op="/">÷</button>
+                                <button type="button" class="calc-btn">4</button><button type="button" class="calc-btn">5</button><button type="button" class="calc-btn">6</button><button type="button" class="calc-btn operator" data-op="*">×</button>
+                                <button type="button" class="calc-btn">1</button><button type="button" class="calc-btn">2</button><button type="button" class="calc-btn">3</button><button type="button" class="calc-btn operator" data-op="-">-</button>
+                                <button type="button" class="calc-btn clear">C</button><button type="button" class="calc-btn">0</button><button type="button" class="calc-btn equals">=</button><button type="button" class="calc-btn operator" data-op="+">+</button>
+                                <button type="button" class="calc-btn close-calc">✓ Aceptar</button><button type="button" class="calc-btn cancel-calc">✕ Cerrar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="credit-cuotas">Cuotas restantes</label>
+                        <input type="number" id="credit-cuotas" required min="1" max="240" placeholder="Ej: 12">
+                    </div>
+                    <div class="form-group">
+                        <label for="credit-vencimiento">Día de vencimiento mensual</label>
+                        <input type="number" id="credit-vencimiento" min="1" max="31" placeholder="Ej: 10 (día 10 de cada mes)">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="btn-cancel-credit">Cancelar</button>
+                        <button type="submit" class="btn btn-primary" style="background:#7C3AED;">Guardar Crédito</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="modal-extra-income" class="modal hidden">
+            <div class="modal-content">
+                <h2>Ingreso Adicional</h2>
+                <form id="form-extra-income">
+                    <div class="form-group">
+                        <label for="extra-income-desc">Descripción</label>
+                        <input type="text" id="extra-income-desc" required placeholder="Ej: Trabajo freelance, venta, etc.">
+                    </div>
+                    <div class="form-group">
+                        <label for="extra-income-amount">Monto ($)</label>
+                        <div class="calc-wrapper">
+                            <input type="text" id="extra-income-amount" class="calc-input" inputmode="none" readonly required placeholder="Toca para calcular">
+                            <div class="calc-widget hidden" id="widget-extra-income-amount">
+                                <button type="button" class="calc-btn">7</button><button type="button" class="calc-btn">8</button><button type="button" class="calc-btn">9</button><button type="button" class="calc-btn operator" data-op="/">÷</button>
+                                <button type="button" class="calc-btn">4</button><button type="button" class="calc-btn">5</button><button type="button" class="calc-btn">6</button><button type="button" class="calc-btn operator" data-op="*">×</button>
+                                <button type="button" class="calc-btn">1</button><button type="button" class="calc-btn">2</button><button type="button" class="calc-btn">3</button><button type="button" class="calc-btn operator" data-op="-">-</button>
+                                <button type="button" class="calc-btn clear">C</button><button type="button" class="calc-btn">0</button><button type="button" class="calc-btn equals">=</button><button type="button" class="calc-btn operator" data-op="+">+</button>
+                                <button type="button" class="calc-btn close-calc">✓ Aceptar</button><button type="button" class="calc-btn cancel-calc">✕ Cerrar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="extra-income-date">Fecha</label>
+                        <input type="date" id="extra-income-date" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="btn-cancel-extra-income">Cancelar</button>
+                        <button type="submit" class="btn btn-primary" style="background:#059669;">Guardar</button>
+                    </div>
+                </form>
+                <div id="extra-income-list-wrapper" style="margin-top:1.5rem;">
+                    <h3 style="font-size:0.95rem; color:#6b7280; margin-bottom:0.75rem; text-transform:uppercase; font-weight:600;">Este mes</h3>
+                    <ul class="transaction-list" id="list-extra-income"></ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal-all-expenses" class="modal hidden">
+            <div class="modal-content" style="max-width: 500px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                    <h2 style="margin:0;">Todos los movimientos</h2>
+                    <button id="btn-close-all-expenses" style="background:none; border:none; font-size:1.4rem; cursor:pointer; color:#64748b;">✕</button>
+                </div>
+                <ul class="transaction-list" id="list-all-expenses"></ul>
+            </div>
+        </div>
+
+    <!-- BANNER PWA iOS -->
+    <div id="ios-install-banner" class="ios-banner hidden">
+        <div class="ios-banner-content">
+            <span class="ios-banner-icon">📲</span>
+            <div class="ios-banner-text">
+                <strong>Instalá MyKash en tu iPhone</strong>
+                <span>Tocá <strong>Compartir</strong> <span class="ios-share-icon">⬆️</span> y luego <strong>"Agregar a inicio"</strong></span>
+            </div>
+            <button id="ios-banner-close">✕</button>
+        </div>
+    </div>
+
+    <!-- MODAL FONDO DE EMERGENCIA -->
+    <div id="modal-emergency" class="modal hidden">
+        <div class="modal-content" style="max-width:480px;">
+            <h2>🛡️ Fondo de Emergencia</h2>
+
+            <div class="emergency-intro">
+                <p>Un fondo de emergencia es dinero guardado para cubrir tus gastos esenciales si perdés el trabajo o surge algo inesperado. La regla general es tener entre <strong>3 y 6 meses</strong> de gastos cubiertos.</p>
+            </div>
+
+            <div class="form-group" style="margin-top:1rem;">
+                <label>¿Cuántos meses querés cubrir?</label>
+                <div class="months-selector" id="months-selector">
+                    <button class="month-btn" data-months="3">3 meses</button>
+                    <button class="month-btn active" data-months="6">6 meses</button>
+                    <button class="month-btn" data-months="9">9 meses</button>
+                    <button class="month-btn" data-months="12">12 meses</button>
+                </div>
+            </div>
+
+            <div class="emergency-result" id="emergency-result">
+                <div class="emergency-result-row">
+                    <span>Gastos fijos mensuales</span>
+                    <strong id="ef-fijos">$ 0</strong>
+                </div>
+                <div class="emergency-result-row">
+                    <span>Gastos variables promedio</span>
+                    <strong id="ef-variables">$ 0</strong>
+                </div>
+                <div class="emergency-result-row">
+                    <span>Créditos mensuales</span>
+                    <strong id="ef-creditos">$ 0</strong>
+                </div>
+                <div class="emergency-result-row total">
+                    <span>Gasto mensual total</span>
+                    <strong id="ef-mensual">$ 0</strong>
+                </div>
+                <div class="emergency-target">
+                    <div class="emergency-target-label">Meta del fondo (<span id="ef-meses-label">6</span> meses)</div>
+                    <div class="emergency-target-amount" id="ef-target">$ 0</div>
+                </div>
+
+                <div class="emergency-progress-section">
+                    <div class="emergency-progress-header">
+                        <span>Progreso actual</span>
+                        <span id="ef-progress-pct">0%</span>
+                    </div>
+                    <div class="emergency-progress-bar-bg">
+                        <div class="emergency-progress-bar" id="ef-progress-bar"></div>
+                    </div>
+                    <div class="emergency-saved-row">
+                        <span style="font-size:0.82rem; color:#6b7280;">Ya tenés ahorrado:</span>
+                        <div style="display:flex; align-items:center; gap:0.5rem;">
+                            <input type="number" id="ef-saved-input" placeholder="0" style="width:130px; padding:0.4rem 0.6rem; border:1px solid #e5e7eb; border-radius:6px; font-size:0.9rem;">
+                            <button id="ef-saved-btn" class="btn btn-primary" style="padding:0.4rem 0.8rem; font-size:0.82rem;">Actualizar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="emergency-advice" id="emergency-advice"></div>
+
+                <div class="emergency-plan">
+                    <div class="emergency-plan-title">📅 Plan de ahorro mensual</div>
+                    <div class="emergency-plan-grid" id="ef-plan-grid"></div>
+                </div>
+            </div>
+
+            <div class="form-actions" style="margin-top:1rem;">
+                <button type="button" class="btn btn-secondary" id="btn-close-emergency">Cerrar</button>
+            </div>
+        </div>
+    </div>
+    <div id="pdf-preview"></div>
+
+    <!-- ══ MODAL ASESOR IA ══ -->
+    <div id="modal-ai-advisor" class="modal hidden">
+        <div class="modal-content ai-advisor-modal" style="max-width:520px;">
+            <div class="ai-advisor-header">
+                <div class="ai-advisor-title-block">
+                    <div class="ai-avatar-icon">🤖</div>
+                    <div>
+                        <h2 style="margin:0; font-size:1.2rem;">Asesor Financiero IA</h2>
+                        <p style="margin:0; font-size:0.78rem; color:#64748b;">Powered by Claude · MyKash</p>
+                    </div>
+                </div>
+                <button id="btn-close-ai" style="background:none;border:none;font-size:1.4rem;cursor:pointer;color:#94a3b8;line-height:1;">✕</button>
+            </div>
+
+            <!-- Chips de análisis rápido -->
+            <div class="ai-chips-row">
+                <button class="ai-chip" data-prompt="resumen">📊 Resumen del mes</button>
+                <button class="ai-chip" data-prompt="gastos">✂️ Reducir gastos</button>
+                <button class="ai-chip" data-prompt="inversion">📈 Invertir mi plata</button>
+                <button class="ai-chip" data-prompt="meta">🎯 Meta de ahorro</button>
+                <button class="ai-chip" data-prompt="patron">🔍 Patrones de gasto</button>
+            </div>
+
+            <!-- Chat area -->
+            <div class="ai-chat-area" id="ai-chat-area">
+                <div class="ai-welcome-msg">
+                    <div class="ai-bubble ai-bubble--bot">
+                        <span>👋 ¡Hola! Soy tu asesor financiero personal. Puedo analizar tus movimientos y darte consejos concretos para mejorar tus finanzas. ¿Por dónde empezamos?</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input -->
+            <div class="ai-input-row">
+                <input type="text" id="ai-user-input" placeholder="Preguntame lo que quieras..." autocomplete="off" />
+                <button id="btn-ai-send" class="btn-ai-send">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    </div> <!-- /app-container -->
+
+    <script type="module" src="app.js?v=33"></script>
+</body>
+</html>
